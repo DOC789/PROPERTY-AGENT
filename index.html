@@ -1,0 +1,40 @@
+<div class="flex justify-between items-center bg-white/10 p-4 rounded-xl">
+                <div>
+                    <span class="block text-xs uppercase opacity-60">Harga Mulai</span>
+                    <span class="text-xl font-semibold">Rp 3-4M-an</span>
+                </div>
+                <div class="text-right">
+                    <span class="block text-xs uppercase opacity-60">Lokasi</span>
+                    <span class="text-md font-medium">Bandung Core</span>
+                </div>
+            </div>
+
+            <p class="text-sm leading-relaxed opacity-90">
+                Hunian modern dengan desain minimalis dan fasilitas lengkap. Cocok untuk investasi masa depan keluarga Anda.
+            </p>
+
+            <a href="https://wa.me/628993686867?text=Halo%20DOC%2C%20saya%20tertarik%20unitnya" 
+               class="block w-full py-4 bg-white text-indigo-700 font-bold text-center rounded-xl shadow-lg hover:bg-indigo-50 transition duration-300 transform hover:scale-105 active:scale-95">
+                Hubungi Admin Sekarang
+            </a>
+        </div>
+
+        <footer class="mt-6 text-center text-[10px] opacity-40 uppercase tracking-widest">
+            Powered by D.O.C Digital Optimization Center
+        </footer>
+    </div>
+
+    <script>
+        let currentIdx = 0;
+        const slider = document.getElementById('main-slider');
+        const dots = document.querySelectorAll('.dot');
+        const total = dots.length;
+
+        function updateUI() {
+            slider.style.transform = `translateX(-${currentIdx * 100}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIdx));
+        }
+
+        function moveSlide(n) {
+            currentIdx = (currentIdx + n + total) % total;
+            updateUI();
